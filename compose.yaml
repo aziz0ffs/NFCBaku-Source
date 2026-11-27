@@ -1,0 +1,21 @@
+services:
+  nfcbaku:
+    build: .
+    image: nfcbaku-linkstack:local
+    container_name: nfcbaku-linkstack
+    network_mode: host
+    user: "1000:1000"
+    environment:
+      HTTP_SERVER_NAME: localhost
+      SERVER_ADMIN: admin@localhost
+      LOG_LEVEL: warn
+      TZ: Asia/Baku
+    volumes:
+      - ./app:/htdocs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8091/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

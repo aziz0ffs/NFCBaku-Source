@@ -1,0 +1,3 @@
+<?php use App\Models\UserData; ?>
+<!-- Your Name -->
+        <h1 class="fadein dynamic-contrast"><?php echo e($info->name); ?><?php if(($userinfo->role == 'vip' or $userinfo->role == 'admin') and theme('disable_verification_badge') != "true" and env('HIDE_VERIFICATION_CHECKMARK') != true and UserData::getData($userinfo->id, 'checkmark') != false): ?><span title="<?php echo e(__('messages.Verified user')); ?>"><?php echo $__env->make('components.verify-svg', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php endif; ?></span></h1><?php /**PATH /htdocs/resources/views/linkstack/elements/heading.blade.php ENDPATH**/ ?>

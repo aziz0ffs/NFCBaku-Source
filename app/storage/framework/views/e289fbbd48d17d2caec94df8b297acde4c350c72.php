@@ -1,0 +1,3 @@
+        <!-- Short Bio -->
+        <style>.description-parent * {margin-bottom: 1em;}.description-parent {padding-bottom: 30px;}</style>
+        <center><div class="fadein description-parent dynamic-contrast"><p class="fadein"><?php if(env('ALLOW_USER_HTML') === true): ?><?php echo $info->littlelink_description; ?><?php else: ?><?php echo e($info->littlelink_description); ?><?php endif; ?></p></div></center><?php /**PATH /htdocs/resources/views/linkstack/elements/bio.blade.php ENDPATH**/ ?>
